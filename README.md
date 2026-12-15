@@ -1,29 +1,100 @@
-# OpenTofu and Terraform Provider (`plat` v0.1.0)
+<p align="center">
+  <a href="https://egulu.cloud/"><img src="https://raw.githubusercontent.com/Egulu-Cloud/.github/main/profile/egulu.png" width="72" alt="Egulu"></a>
+</p>
 
-Protocol v6 infrastructure provider (`registry.opentofu.org/plat/plat`) generated from the OpenAPI 3.1 contract.
+<h1 align="center">Egulu Cloud provider for OpenTofu and Terraform</h1>
 
-## Get v0.1.0
+<p align="center">Manage Egulu Cloud infrastructure with the plat provider and a declarative configuration.</p>
 
-Choose the [provider archive](https://github.com/Egulu-Cloud/terraform-provider-plat/releases/tag/v0.1.0) for your operating system and architecture. Use `terraform-provider-plat_0.1.0_SHA256SUMS` to check the archive before unpacking it.
+<p align="center">
+  <a href="https://github.com/Egulu-Cloud/terraform-provider-plat/releases/tag/v0.1.0">v0.1.0</a> &nbsp;·&nbsp;
+  <a href="https://egulu.cloud/developers">Documentation</a> &nbsp;·&nbsp;
+  <a href="https://docs.egulu.cloud/api/">API reference</a> &nbsp;·&nbsp;
+  <a href="https://github.com/Egulu-Cloud/terraform-provider-plat/issues">Issues</a> &nbsp;·&nbsp;
+  <a href="https://egulu.cloud/">Egulu Cloud</a>
+</p>
 
-## Archives
+## Install
 
-- `terraform-provider-plat_0.1.0_<os>_<arch>.zip` (`linux`, `darwin`, `windows` on `amd64` and `arm64`)
-- `terraform-provider-plat_0.1.0_manifest.json` (protocol `6.0`)
-- `terraform-provider-plat_0.1.0_SHA256SUMS`
+The **v0.1.0** release includes the `plat` provider for six platform combinations. Choose the architecture of the machine running OpenTofu or Terraform.
 
-## Configuration
+| System | Intel or AMD 64-bit | Arm 64-bit |
+| --- | --- | --- |
+| Linux | [amd64](https://github.com/Egulu-Cloud/terraform-provider-plat/releases/download/v0.1.0/terraform-provider-plat_0.1.0_linux_amd64.zip) | [arm64](https://github.com/Egulu-Cloud/terraform-provider-plat/releases/download/v0.1.0/terraform-provider-plat_0.1.0_linux_arm64.zip) |
+| macOS | [amd64](https://github.com/Egulu-Cloud/terraform-provider-plat/releases/download/v0.1.0/terraform-provider-plat_0.1.0_darwin_amd64.zip) | [arm64](https://github.com/Egulu-Cloud/terraform-provider-plat/releases/download/v0.1.0/terraform-provider-plat_0.1.0_darwin_arm64.zip) |
+| Windows | [amd64](https://github.com/Egulu-Cloud/terraform-provider-plat/releases/download/v0.1.0/terraform-provider-plat_0.1.0_windows_amd64.zip) | [arm64](https://github.com/Egulu-Cloud/terraform-provider-plat/releases/download/v0.1.0/terraform-provider-plat_0.1.0_windows_arm64.zip) |
 
-Configure `api_url`, `project`, `location` and credentials (`token`, `api_key` or `oidc_token`), or set `PLAT_API`, `PLAT_PROJECT`, `PLAT_LOCATION` and `PLAT_TOKEN`.
+### Set up a local mirror
 
-## Licence
+This example uses **Linux amd64** and an empty working directory. Download the matching ZIP and [provider checksums](https://github.com/Egulu-Cloud/terraform-provider-plat/releases/download/v0.1.0/terraform-provider-plat_0.1.0_SHA256SUMS) into it. Keep the ZIP intact. The mirror supplies the package locally for the address `registry.opentofu.org/plat/plat`.
 
-Licensed under the Apache License, Version 2.0 (`Apache-2.0`). See `LICENSE`.
+```sh
+archive=terraform-provider-plat_0.1.0_linux_amd64.zip
+mirror="$PWD/mirror"
+sha256sum --check --ignore-missing terraform-provider-plat_0.1.0_SHA256SUMS &&
+  mkdir -p "$mirror/registry.opentofu.org/plat/plat" &&
+  cp "$archive" "$mirror/registry.opentofu.org/plat/plat/"
+```
 
-## Downloads and support
+Confirm that the selected archive reports `OK`. Then create a CLI configuration in this directory. The environment variable below applies to the current shell. Use a new terminal for projects that need your usual provider sources.
 
-[Version 0.1.0](https://github.com/Egulu-Cloud/terraform-provider-plat/releases/tag/v0.1.0) includes SHA-256 checksums and a software bill of materials. Download the assets and SHA256SUMS into one directory and run `sha256sum -c SHA256SUMS` on Linux to check the files.
+```sh
+cat > egulu.tfrc <<EOF
+provider_installation {
+  filesystem_mirror {
+    path    = "$mirror"
+    include = ["registry.opentofu.org/plat/plat"]
+  }
+}
+EOF
+export TF_CLI_CONFIG_FILE="$PWD/egulu.tfrc"
+```
 
-[Developer guide](https://egulu.cloud/developers) · [API reference](https://docs.egulu.cloud/api/) · [Report a problem](https://github.com/Egulu-Cloud/terraform-provider-plat/issues) · [Private support](https://egulu.cloud/contact)
+For an existing mirror, see the [OpenTofu](https://opentofu.org/docs/cli/config/config-file/) or [Terraform](https://developer.hashicorp.com/terraform/cli/config/config-file) CLI configuration guide.
 
-Keep tokens, personal information and project data out of public issues.
+## Validate a configuration
+
+Save this as `main.tf` alongside `egulu.tfrc`.
+
+```hcl
+terraform {
+  required_providers {
+    plat = {
+      source  = "registry.opentofu.org/plat/plat"
+      version = "0.1.0"
+    }
+  }
+}
+
+provider "plat" {
+  api_url = "https://api.egulu.cloud"
+}
+```
+
+```sh
+tofu init
+tofu validate
+```
+
+For Terraform, run `terraform init` and `terraform validate` instead. This example declares no resources. Validation checks the configuration without provisioning anything.
+
+## Configure a project
+
+| Setting | Environment variable | Purpose |
+| --- | --- | --- |
+| `api_url` | `PLAT_API` | Base URL when omitted from the provider block |
+| `project` | `PLAT_PROJECT` | Default project for resource operations |
+| `location` | `PLAT_LOCATION` | Default deployment location |
+| `token` | `PLAT_TOKEN` | Short-lived bearer token for automation |
+
+Use the [Egulu CLI](https://github.com/Egulu-Cloud/cli) for interactive sign-in, or supply credentials to your runner through its secret store. Keep credential values out of `.tf` files and state files out of version control.
+
+**Provider not found during initialization?** Check that the selected archive matches the operating system and CPU of your runner, the mirror path is absolute and the ZIP still has its original filename.
+
+## Releases and support
+
+The [v0.1.0 release](https://github.com/Egulu-Cloud/terraform-provider-plat/releases/tag/v0.1.0) includes [SHA-256 checksums](SHA256SUMS) and software bills of materials in SPDX format. This project uses the [Apache License 2.0](LICENSE).
+
+- [Report a client issue](https://github.com/Egulu-Cloud/terraform-provider-plat/issues) with your provider version, CLI version and platform. Include a minimal example using sample data.
+- For help with your account or project, email [support@egulu.cloud](mailto:support@egulu.cloud).
+- Report vulnerabilities privately to [security@egulu.cloud](mailto:security@egulu.cloud). Keep tokens, personal information and project details out of public issues.
