@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="177" height="24" viewBox="0 0 177 24" role="img">
+<title>Platforms · 6 builds</title>
+<path fill="#2C354C" d="M0 0h98v24H0z"/><path fill="#6040B8" d="M98 0h79v24H98z"/>
+<path transform="translate(6 4) scale(.9)" d="M6 4l-4 5 4 5m6-10 4 5-4 5m-2-12L8 16" fill="none" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<g fill="white" font-family="DejaVu Sans,Verdana,sans-serif" font-size="12" font-weight="600">
+<text x="27" y="16" textLength="62" lengthAdjust="spacingAndGlyphs">Platforms</text>
+<text x="107" y="16" textLength="61" lengthAdjust="spacingAndGlyphs">6 builds</text>
+</g></svg>
