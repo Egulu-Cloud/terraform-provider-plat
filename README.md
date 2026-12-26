@@ -20,6 +20,32 @@ The **v0.1.0** release includes the `plat` provider for six platform combination
 | macOS | [amd64](https://github.com/Egulu-Cloud/terraform-provider-plat/releases/download/v0.1.0/terraform-provider-plat_0.1.0_darwin_amd64.zip) | [arm64](https://github.com/Egulu-Cloud/terraform-provider-plat/releases/download/v0.1.0/terraform-provider-plat_0.1.0_darwin_arm64.zip) |
 | Windows | [amd64](https://github.com/Egulu-Cloud/terraform-provider-plat/releases/download/v0.1.0/terraform-provider-plat_0.1.0_windows_amd64.zip) | [arm64](https://github.com/Egulu-Cloud/terraform-provider-plat/releases/download/v0.1.0/terraform-provider-plat_0.1.0_windows_arm64.zip) |
 
+### Install from the Egulu HTTPS mirror
+
+In an empty directory, save the following as `egulu.tfrc`. Both OpenTofu and Terraform can use this file. It selects the [Egulu release index](https://github.com/Egulu-Cloud/terraform-provider-plat/tree/6f676e3bdcbc78f9c486dab69268e7f889815e30/mirror/registry.opentofu.org/plat/plat) for this provider only. Other providers use their normal registries.
+
+```hcl
+provider_installation {
+  network_mirror {
+    url     = "https://cdn.jsdelivr.net/gh/Egulu-Cloud/terraform-provider-plat@6f676e3bdcbc78f9c486dab69268e7f889815e30/mirror/"
+    include = ["registry.opentofu.org/plat/plat"]
+  }
+  direct {
+    exclude = ["registry.opentofu.org/plat/plat"]
+  }
+}
+```
+
+This mirror uses metadata from a pinned GitHub commit served by jsDelivr. The CLI checks the downloaded GitHub release against the hashes in that metadata. Choose this method if you trust Egulu Cloud and the mirror. Keep the generated `.terraform.lock.hcl` with your configuration.
+
+Point the CLI at the file for the current shell, then follow [Validate a configuration](#validate-a-configuration).
+
+```sh
+export TF_CLI_CONFIG_FILE="$PWD/egulu.tfrc"
+```
+
+In PowerShell, use `$env:TF_CLI_CONFIG_FILE = (Resolve-Path .\egulu.tfrc).Path`.
+
 ### Set up a local mirror
 
 This example uses **Linux amd64** and an empty working directory. Download the matching ZIP and [provider checksums](https://github.com/Egulu-Cloud/terraform-provider-plat/releases/download/v0.1.0/terraform-provider-plat_0.1.0_SHA256SUMS) into it. Keep the ZIP intact. The mirror supplies the package locally for the address `registry.opentofu.org/plat/plat`.
