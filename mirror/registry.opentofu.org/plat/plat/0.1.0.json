@@ -1,0 +1,46 @@
+{
+  "archives": {
+    "darwin_amd64": {
+      "url": "https://github.com/Egulu-Cloud/terraform-provider-plat/releases/download/v0.1.0/terraform-provider-plat_0.1.0_darwin_amd64.zip",
+      "hashes": [
+        "h1:fgozT4MAyK4RNfzNvdALlA5lHxMctoF/nVJLKbmB2Ok=",
+        "zh:ebb7e7d5bc3d764f0c11b9db0b3e33a8919d090fde87ecd4e79023b296d7460a"
+      ]
+    },
+    "darwin_arm64": {
+      "url": "https://github.com/Egulu-Cloud/terraform-provider-plat/releases/download/v0.1.0/terraform-provider-plat_0.1.0_darwin_arm64.zip",
+      "hashes": [
+        "h1:jpEqXpBiUBlw8yY5ulB/nQnkoq/rNeOAxxlAniouVHw=",
+        "zh:d98a887d55cce443ef6a03721745a12f7b66cb8667b6bc0efe3b37d763c042f6"
+      ]
+    },
+    "linux_amd64": {
+      "url": "https://github.com/Egulu-Cloud/terraform-provider-plat/releases/download/v0.1.0/terraform-provider-plat_0.1.0_linux_amd64.zip",
+      "hashes": [
+        "h1:FVHe1Zi1IHK5HYZpF0UeMkCS+j38JCOMGODyMMwIIs4=",
+        "zh:dadbb2d9a09be018dc9e136ece1af424e53dba1cdcfa4017a10ff7f70f6ee4d6"
+      ]
+    },
+    "linux_arm64": {
+      "url": "https://github.com/Egulu-Cloud/terraform-provider-plat/releases/download/v0.1.0/terraform-provider-plat_0.1.0_linux_arm64.zip",
+      "hashes": [
+        "h1:lx4l5gjCvwJhHu/qal1Wx0uclPmGxO6bLHDerwZDaog=",
+        "zh:aa3a8e321c9b9621eb8df057cf5fc525abd6bfddecb57f5f6ca24ac8fa43b5e9"
+      ]
+    },
+    "windows_amd64": {
+      "url": "https://github.com/Egulu-Cloud/terraform-provider-plat/releases/download/v0.1.0/terraform-provider-plat_0.1.0_windows_amd64.zip",
+      "hashes": [
+        "h1:pmXsiFjX/s+Ly7S/Td22SG4K+yBnhvV1DbeSPjEamWQ=",
+        "zh:3c101c13e68979315fcefa6c1a7f2de11fafb9e6248257c33f5bddc3090fa940"
+      ]
+    },
+    "windows_arm64": {
+      "url": "https://github.com/Egulu-Cloud/terraform-provider-plat/releases/download/v0.1.0/terraform-provider-plat_0.1.0_windows_arm64.zip",
+      "hashes": [
+        "h1:E5D2IPv2HDKCw2aKS0RsQHhJYAjPD9bfh4+QmwCaoSU=",
+        "zh:55a9608d82666736691865e50d6cd7358a46aab98803f8cca435fa9e382b6e36"
+      ]
+    }
+  }
+}
