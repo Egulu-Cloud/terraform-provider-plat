@@ -1,3 +1,5 @@
+<img src="./logo.png" width="104" alt="Egulu Cloud">
+
 # Egulu Cloud provider for OpenTofu and Terraform
 
 [![Release v0.1.0](docs/release.svg)](https://github.com/Egulu-Cloud/terraform-provider-plat/releases/tag/v0.1.0) [![Platforms · 6 builds](docs/runtime.svg)](#install) [![Apache License 2.0](docs/license.svg)](LICENSE)
